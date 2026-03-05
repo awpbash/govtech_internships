@@ -25,27 +25,25 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
   };
 
   return (
-    <div
-      className={`group relative flex items-center rounded-xl border bg-white transition-all duration-200 ${
-        focused
-          ? "border-indigo-300 shadow-lg shadow-indigo-100/50 ring-2 ring-indigo-100"
-          : "border-slate-200 shadow-sm hover:border-slate-300 hover:shadow-md hover:shadow-slate-100/50"
-      }`}
-    >
+    <div className="relative">
       <Search
-        className={`ml-4 h-[18px] w-[18px] shrink-0 transition-colors ${
+        className={`absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors duration-150 ${
           focused ? "text-indigo-500" : "text-slate-400"
         }`}
       />
       <input
         ref={inputRef}
         type="text"
-        placeholder="Search positions by title, description, skills..."
+        placeholder="Search by title, description, skills..."
         value={local}
         onChange={(e) => handleChange(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        className="w-full bg-transparent px-3 py-3 text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
+        className={`w-full rounded-xl border bg-white pl-10 pr-9 py-2.5 text-[13px] text-slate-800 placeholder:text-slate-400 transition-all duration-150 outline-none ${
+          focused
+            ? "border-indigo-300 ring-2 ring-indigo-500/10"
+            : "border-slate-200 hover:border-slate-300"
+        }`}
       />
       {local && (
         <button
@@ -53,7 +51,7 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
             handleChange("");
             inputRef.current?.focus();
           }}
-          className="mr-3 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
         >
           <X className="h-3.5 w-3.5" />
         </button>

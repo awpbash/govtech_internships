@@ -22,6 +22,17 @@ export function Hero({ totalCount, filteredCount }: HeroProps) {
           internship positions across 8 role categories.
           Upload your resume to discover your best matches.
         </p>
+        <p className="mt-4 text-[12px] text-indigo-400/50">
+          Built by{" "}
+          <a
+            href="https://awpbash.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-indigo-400/70 hover:text-indigo-300 transition-colors underline underline-offset-2 decoration-indigo-400/30"
+          >
+            awpbash
+          </a>
+        </p>
         {filteredCount !== totalCount && (
           <div className="mt-3 animate-chip-in">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[13px] font-medium text-sky-200 backdrop-blur-md border border-white/10">

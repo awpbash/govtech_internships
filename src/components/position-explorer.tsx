@@ -53,21 +53,23 @@ export function PositionExplorer({
           hasResults={!!matchResults}
         />
 
-        <SearchBar
-          value={filters.keyword}
-          onChange={(v) => updateFilter("keyword", v)}
-        />
-
-        <FilterPanel
-          filters={filters}
-          onFilterChange={updateFilter}
-          onClear={clearFilters}
-          hasMatchResults={!!matchResults}
-          options={filterOptions}
-        />
+        {/* Unified toolbar: search + filters */}
+        <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+          <SearchBar
+            value={filters.keyword}
+            onChange={(v) => updateFilter("keyword", v)}
+          />
+          <FilterPanel
+            filters={filters}
+            onFilterChange={updateFilter}
+            onClear={clearFilters}
+            hasMatchResults={!!matchResults}
+            options={filterOptions}
+          />
+        </div>
 
         {/* Results count */}
-        <div className="flex items-center justify-between pt-1">
+        <div className="flex items-center justify-between">
           <p className="text-[13px] text-slate-500">
             <span className="font-semibold text-slate-700">
               {filtered.length}
